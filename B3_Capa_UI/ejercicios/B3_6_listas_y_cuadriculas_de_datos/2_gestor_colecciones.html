@@ -257,30 +257,34 @@ Como se puede ver en la imagen, en la parte superior de la lista hay un <strong>
 </div>
 <details>
 <summary style="color: #0969da; cursor: pointer;">TextField</summary>
-<pre data-role="codeBlock" data-info="kotlin" class="language-kotlin kotlin"><code> <span class="token function">FilterChip</span><span class="token punctuation">(</span>
-     selected <span class="token operator">=</span> seleccionada<span class="token punctuation">,</span>
-     onClick <span class="token operator">=</span> <span class="token punctuation">{</span> <span class="token function">onCategoriaSeleccionada</span><span class="token punctuation">(</span>cat<span class="token punctuation">)</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
-     label <span class="token operator">=</span> <span class="token punctuation">{</span>
-         <span class="token function">Text</span><span class="token punctuation">(</span>
-             text <span class="token operator">=</span> cat<span class="token punctuation">.</span>nombreVisible<span class="token punctuation">,</span>
-             style <span class="token operator">=</span> MaterialTheme<span class="token punctuation">.</span>typography<span class="token punctuation">.</span>labelMedium
-         <span class="token punctuation">)</span>
-     <span class="token punctuation">}</span><span class="token punctuation">,</span>
-     shape <span class="token operator">=</span> <span class="token function">RoundedCornerShape</span><span class="token punctuation">(</span><span class="token number">20</span><span class="token punctuation">.</span>dp<span class="token punctuation">)</span><span class="token punctuation">,</span>
-     colors <span class="token operator">=</span> FilterChipDefaults<span class="token punctuation">.</span><span class="token function">filterChipColors</span><span class="token punctuation">(</span>
-         selectedContainerColor <span class="token operator">=</span> GlacierPrimary<span class="token punctuation">,</span>
-         selectedLabelColor <span class="token operator">=</span> Color<span class="token punctuation">.</span>White<span class="token punctuation">,</span>
-         containerColor <span class="token operator">=</span> MaterialTheme<span class="token punctuation">.</span>colorScheme<span class="token punctuation">.</span>surfaceContainerLowest<span class="token punctuation">,</span>
-         labelColor <span class="token operator">=</span> MaterialTheme<span class="token punctuation">.</span>colorScheme<span class="token punctuation">.</span>onSurfaceVariant
-     <span class="token punctuation">)</span><span class="token punctuation">,</span>
-     border <span class="token operator">=</span> FilterChipDefaults<span class="token punctuation">.</span><span class="token function">filterChipBorder</span><span class="token punctuation">(</span>
-         borderColor <span class="token operator">=</span> <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>seleccionada<span class="token punctuation">)</span> GlacierPrimary 
-                       <span class="token keyword keyword-else">else</span> GlacierSecondary<span class="token punctuation">.</span><span class="token function">copy</span><span class="token punctuation">(</span>alpha <span class="token operator">=</span> <span class="token number">0.15f</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
-         enabled <span class="token operator">=</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
-         selected <span class="token operator">=</span> seleccionada
-     <span class="token punctuation">)</span>
- <span class="token punctuation">)</span>
-
+<pre data-role="codeBlock" data-info="kotlin" class="language-kotlin kotlin"><code>  <span class="token function">OutlinedTextField</span><span class="token punctuation">(</span>
+                value <span class="token operator">=</span> textoBusqueda<span class="token punctuation">,</span>
+                onValueChange <span class="token operator">=</span> onTextoCambiado<span class="token punctuation">,</span>
+                placeholder <span class="token operator">=</span> <span class="token punctuation">{</span>
+                    <span class="token function">Text</span><span class="token punctuation">(</span>
+                        text <span class="token operator">=</span> <span class="token string-literal singleline"><span class="token string">"Buscar por creador, año o referencia..."</span></span><span class="token punctuation">,</span>
+                        style <span class="token operator">=</span> MaterialTheme<span class="token punctuation">.</span>typography<span class="token punctuation">.</span>bodyMedium
+                    <span class="token punctuation">)</span>
+                <span class="token punctuation">}</span><span class="token punctuation">,</span>
+                leadingIcon <span class="token operator">=</span> <span class="token punctuation">{</span>
+                    <span class="token function">Icon</span><span class="token punctuation">(</span>
+                        imageVector <span class="token operator">=</span> Icons<span class="token punctuation">.</span>Default<span class="token punctuation">.</span>Search<span class="token punctuation">,</span>
+                        contentDescription <span class="token operator">=</span> <span class="token string-literal singleline"><span class="token string">"Buscar"</span></span><span class="token punctuation">,</span>
+                        tint <span class="token operator">=</span> MaterialTheme<span class="token punctuation">.</span>colorScheme<span class="token punctuation">.</span>onSurfaceVariant
+                    <span class="token punctuation">)</span>
+                <span class="token punctuation">}</span><span class="token punctuation">,</span>
+                singleLine <span class="token operator">=</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+                shape <span class="token operator">=</span> <span class="token function">RoundedCornerShape</span><span class="token punctuation">(</span><span class="token number">12</span><span class="token punctuation">.</span>dp<span class="token punctuation">)</span><span class="token punctuation">,</span>
+                colors <span class="token operator">=</span> OutlinedTextFieldDefaults<span class="token punctuation">.</span><span class="token function">colors</span><span class="token punctuation">(</span>
+                    focusedContainerColor <span class="token operator">=</span> MaterialTheme<span class="token punctuation">.</span>colorScheme<span class="token punctuation">.</span>surfaceContainerLowest<span class="token punctuation">,</span>
+                    unfocusedContainerColor <span class="token operator">=</span> MaterialTheme<span class="token punctuation">.</span>colorScheme<span class="token punctuation">.</span>surfaceContainerLowest<span class="token punctuation">,</span>
+                    focusedBorderColor <span class="token operator">=</span> GlacierPrimary<span class="token punctuation">,</span>
+                    unfocusedBorderColor <span class="token operator">=</span> GlacierSecondary<span class="token punctuation">.</span><span class="token function">copy</span><span class="token punctuation">(</span>alpha <span class="token operator">=</span> <span class="token number">0.2f</span><span class="token punctuation">)</span>
+                <span class="token punctuation">)</span><span class="token punctuation">,</span>
+                modifier <span class="token operator">=</span> Modifier
+                    <span class="token punctuation">.</span><span class="token function">weight</span><span class="token punctuation">(</span><span class="token number">1f</span><span class="token punctuation">)</span>
+                    <span class="token punctuation">.</span><span class="token function">height</span><span class="token punctuation">(</span><span class="token number">52</span><span class="token punctuation">.</span>dp<span class="token punctuation">)</span>
+            <span class="token punctuation">)</span>
 </code></pre></details>
 <p>Además en la parte superior a la derecha se puede ver un icono que nos permitirá visualizar la lista en modo cuadrícula, o cuando está en este modo, pasar al modo lista (se mostrarán iconos distintos para los dos estados).</p>
 <div class="row">
